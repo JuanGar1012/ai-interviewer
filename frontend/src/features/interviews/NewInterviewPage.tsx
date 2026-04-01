@@ -24,6 +24,24 @@ const tracks: Array<{ id: RoleTrack; label: string }> = [
   { id: "behavioral", label: "Behavioral" },
 ];
 
+const difficulties = [
+  {
+    id: "warmup",
+    label: "Warmup",
+    description: "Supportive calibration round with lower pressure and cleaner prompts.",
+  },
+  {
+    id: "standard",
+    label: "Standard",
+    description: "Balanced interview loop with realistic senior-level probing.",
+  },
+  {
+    id: "hard",
+    label: "Hard",
+    description: "Pushback-heavy mode that tests depth, tradeoffs, and precision.",
+  },
+];
+
 export function NewInterviewPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<InterviewMode>("quick_mock");
@@ -62,14 +80,14 @@ export function NewInterviewPage() {
               onClick={() => setMode(item.id)}
               className={`rounded-[28px] border p-5 text-left transition ${
                 mode === item.id
-                  ? "border-cyan-400 bg-gradient-to-br from-cyan-50 to-white shadow-panel"
-                  : "border-white/60 bg-white/70 hover:border-slate-200 hover:bg-white"
+                  ? "border-slate-900 bg-slate-900 text-white shadow-panel"
+                  : "border-white/60 bg-white/70 text-slate-700 hover:border-slate-200 hover:bg-white"
               }`}
             >
-              <item.icon className="h-5 w-5 text-slate-700" />
+              <item.icon className={`h-5 w-5 ${mode === item.id ? "text-white" : "text-slate-700"}`} />
               <div className="mt-4 space-y-2">
-                <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
-                <p className="text-sm leading-6 text-slate-600">{item.description}</p>
+                <h3 className={`font-display text-lg font-semibold ${mode === item.id ? "text-white" : "text-ink"}`}>{item.title}</h3>
+                <p className={`text-sm leading-6 ${mode === item.id ? "text-slate-200" : "text-slate-600"}`}>{item.description}</p>
               </div>
             </button>
           ))}
@@ -101,16 +119,19 @@ export function NewInterviewPage() {
 
             <div>
               <label className="mb-2 block text-sm font-medium text-slate-700">Difficulty</label>
-              <div className="flex gap-2">
-                {["warmup", "standard", "hard"].map((item) => (
+              <div className="grid gap-3 md:grid-cols-3">
+                {difficulties.map((item) => (
                   <button
-                    key={item}
-                    onClick={() => setDifficulty(item)}
-                    className={`rounded-full px-4 py-2 text-sm transition ${
-                      difficulty === item ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
+                    key={item.id}
+                    onClick={() => setDifficulty(item.id)}
+                    className={`rounded-[24px] border px-4 py-4 text-left transition ${
+                      difficulty === item.id
+                        ? "border-slate-900 bg-slate-900 text-white shadow-soft"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white"
                     }`}
                   >
-                    {item}
+                    <p className="font-display text-base font-semibold">{item.label}</p>
+                    <p className={`mt-2 text-sm leading-6 ${difficulty === item.id ? "text-slate-200" : "opacity-80"}`}>{item.description}</p>
                   </button>
                 ))}
               </div>

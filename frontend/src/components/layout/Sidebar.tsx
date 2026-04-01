@@ -12,7 +12,7 @@ const navItems = [
 
 export function Sidebar() {
   return (
-    <aside className="glass-panel flex h-[calc(100vh-2rem)] w-[280px] flex-col justify-between px-5 py-6">
+    <aside className="glass-panel flex h-[calc(100vh-2rem)] w-[280px] flex-col px-5 py-6">
       <div className="space-y-8">
         <div className="space-y-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-aurora text-ink shadow-soft">
@@ -42,14 +42,6 @@ export function Sidebar() {
           ))}
         </nav>
       </div>
-
-      <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Portfolio Signal</p>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          Demonstrates local LLM orchestration, RAG, structured evals, persistence, and product-minded UX.
-        </p>
-      </div>
     </aside>
   );
 }
-

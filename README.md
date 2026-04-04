@@ -10,7 +10,7 @@ Agent Interview Lab is a local-first AI interview simulator for AI Engineer, Gen
 - Strict evaluator schemas with validation and graceful fallback handling
 - Historical session analytics, export flows, and reusable orchestration logic
 
-## Architecture
+## Architecture Below
 
 ### Backend
 
